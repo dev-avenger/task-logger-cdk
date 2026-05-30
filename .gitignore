@@ -3,8 +3,20 @@ package-lock.json
 __pycache__
 .pytest_cache
 .venv
+venv/
 *.egg-info
+
+# Virtual environment artifacts at root
+Lib/
+Scripts/
+pyvenv.cfg
 
 # CDK asset staging directory
 .cdk.staging
 cdk.out
+
+# CDK context (contains AWS account/region IDs)
+cdk.context.json
+
+# EC2 key pair (store separately, not in repo)
+task_logger_cdk/public_key
