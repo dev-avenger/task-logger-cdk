@@ -1,0 +1,1144 @@
+{
+ "Resources": {
+  "TaskLoggerVpc7A0B32FE": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/Resource"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet1Subnet9C7510A0": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/Subnet"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet1RouteTable5705CDBB": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/RouteTable"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet1RouteTableAssociation471494EC": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet1RouteTable5705CDBB"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet1Subnet9C7510A0"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet1DefaultRouteE9DF622A": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TaskLoggerVpcIGWDAC19427"
+    },
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet1RouteTable5705CDBB"
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerVpcVPCGW4B290239"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/DefaultRoute"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet2SubnetDDF8C26F": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/Subnet"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet2RouteTable83FAAF1D": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/RouteTable"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet2RouteTableAssociation1911FF8F": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet2RouteTable83FAAF1D"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet2SubnetDDF8C26F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet2DefaultRoute1DC5D2C8": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TaskLoggerVpcIGWDAC19427"
+    },
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet2RouteTable83FAAF1D"
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerVpcVPCGW4B290239"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/DefaultRoute"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet3Subnet3F8F947E": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2c",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/Subnet"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet3RouteTable61F74D74": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/RouteTable"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet3RouteTableAssociation49694840": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet3RouteTable61F74D74"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet3Subnet3F8F947E"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcpublicsubnetSubnet3DefaultRoute8868FDF4": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TaskLoggerVpcIGWDAC19427"
+    },
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet3RouteTable61F74D74"
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerVpcVPCGW4B290239"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/DefaultRoute"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet1Subnet24F6D6B2": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "CidrBlock": "10.0.3.0/28",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "isolated-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/Subnet"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet1RouteTableD047DB60": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/RouteTable"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet1RouteTableD047DB60"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet1Subnet24F6D6B2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet2Subnet9E6ABD37": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2b",
+    "CidrBlock": "10.0.3.16/28",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "isolated-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/Subnet"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet2RouteTable65EA8BB5": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/RouteTable"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet2RouteTable65EA8BB5"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet2Subnet9E6ABD37"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet3Subnet899A5082": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2c",
+    "CidrBlock": "10.0.3.32/28",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "isolated-subnet"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/Subnet"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet3RouteTable3F8528DD": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/RouteTable"
+   }
+  },
+  "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet3RouteTable3F8528DD"
+    },
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcisolatedsubnetSubnet3Subnet899A5082"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/RouteTableAssociation"
+   }
+  },
+  "TaskLoggerVpcIGWDAC19427": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/IGW"
+   }
+  },
+  "TaskLoggerVpcVPCGW4B290239": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "TaskLoggerVpcIGWDAC19427"
+    },
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/VPCGW"
+   }
+  },
+  "TaskLoggerVpcRestrictDefaultSecurityGroupCustomResource5DD6499A": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TaskLoggerVpc7A0B32FE",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "835788440121"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerVpc/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-west-2:835788440121:security-group/",
+             {
+              "Fn::GetAtt": [
+               "TaskLoggerVpc7A0B32FE",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-835788440121-us-west-2",
+     "S3Key": "7f18a11296f35510ee16538afec983ed6312e12afbf81b777089a9f8e34e2474.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7f18a11296f35510ee16538afec983ed6312e12afbf81b777089a9f8e34e2474",
+    "aws:asset:property": "Code"
+   }
+  },
+  "TaskLoggerSecurityGroup6E1306D7": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "TaskLoggerCdkStack/TaskLoggerSecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "HTTP",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     },
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "SSH",
+      "FromPort": 22,
+      "IpProtocol": "tcp",
+      "ToPort": 22
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerSecurityGroup/Resource"
+   }
+  },
+  "MyKeyPair": {
+   "Type": "AWS::EC2::KeyPair",
+   "Properties": {
+    "KeyName": "TaskLoggerKeyPair",
+    "PublicKeyMaterial": "---- BEGIN SSH2 PUBLIC KEY ----\nComment: \"rsa-key-20231015\"\nAAAAB3NzaC1yc2EAAAADAQABAAABAQCLcmJvUNb0cV4+lt8IEduhu14PBzbsSyi3\n6K5IKVHJ6D0yZ80LwJO4h8sCN6yBgV73fKohGpJ7wbBiqu7jfX17OQopou4Q7cqW\naMNq+cr40D+T3isrgzxCxrIdO0wbqDvwljIFrZFUKKkN+LmTVU9aQctQV6AajF2F\nDehnx1Xmk4/axhNQEQ7cIMxrfqDh4RLNqemIw2jzCzD+vTU1UhDNfQ8Ft1P7EoWi\nekM4ctYLnYDJbICTOrcT1tr+XyXDp4+ImZ58tyVu/Z+3HT2oHdGCD7WvLKf77UEH\n0nj4/wKy+iQKilwFg6bUTiS1XB2EAM4EN/9/WBFBNV5/ULtd95wb\n---- END SSH2 PUBLIC KEY ----\n"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/MyKeyPair"
+   }
+  },
+  "TaskLoggerInstanceInstanceRoleBBAAF4F8": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ec2.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerInstance"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerInstance/InstanceRole/Resource"
+   }
+  },
+  "TaskLoggerInstanceInstanceProfileDB1233A7": {
+   "Type": "AWS::IAM::InstanceProfile",
+   "Properties": {
+    "Roles": [
+     {
+      "Ref": "TaskLoggerInstanceInstanceRoleBBAAF4F8"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerInstance/InstanceProfile"
+   }
+  },
+  "TaskLoggerInstance9360B4D9d06612316c27a988": {
+   "Type": "AWS::EC2::Instance",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "IamInstanceProfile": {
+     "Ref": "TaskLoggerInstanceInstanceProfileDB1233A7"
+    },
+    "ImageId": {
+     "Ref": "SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter"
+    },
+    "InstanceType": "t2.micro",
+    "KeyName": "TaskLoggerKeyPair",
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "TaskLoggerSecurityGroup6E1306D7",
+       "GroupId"
+      ]
+     }
+    ],
+    "SubnetId": {
+     "Ref": "TaskLoggerVpcpublicsubnetSubnet1Subnet9C7510A0"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TaskLoggerCdkStack/TaskLoggerInstance"
+     }
+    ],
+    "UserData": {
+     "Fn::Base64": "#!/bin/bash\ndnf update -y\ndnf install -y mariadb105-server python3 python3-pip\nsystemctl start mariadb\nsystemctl enable mariadb\npip3 install flask pymysql\n\ncat << EOF > /home/ec2-user/schema.sql\nALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('password');\nCREATE DATABASE task_logger;\n\nUSE task_logger;\n\nCREATE TABLE tasks (\n  id INT NOT NULL AUTO_INCREMENT,\n  title VARCHAR(255) NOT NULL,\n  created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  INDEX(created)\n);\nEOF\nmysql </home/ec2-user/schema.sql\n\ncat << EOF > /home/ec2-user/task_logger.py\n#!/usr/bin/python3\nimport json\nimport os\nimport pymysql\n\nimport flask\napp = flask.Flask(__name__)\n\n# Database connection parameters - update as needed\nDB_USER=os.getenv('DB_USER') or 'root'\nDB_PSWD=os.getenv('DB_PSWD') or 'password'\nDB_NAME=os.getenv('DB_NAME') or 'task_logger'\nDB_HOST=os.getenv('DB_HOST') or '127.0.0.1'\n\ndb = pymysql.connect(host=DB_HOST, \n                                         user=DB_USER, \n                                         password=DB_PSWD, \n                                         database=DB_NAME, \n                                         cursorclass=pymysql.cursors.DictCursor)\ncursor = db.cursor()\n\n# Create a new task\ndef create_task(title):\n    try:\n        cursor.execute(\"INSERT INTO tasks (title) VALUES (%s)\", title)\n        db.commit()\n        cursor.execute(\"SELECT MAX(id) AS id FROM tasks\")\n        row = cursor.fetchone()\n        resp = get_task(row['id'])\n        return (resp[0], 201)\n    except Exception as e:\n        return (str(e), 500)\n\n# Get all tasks\ndef get_tasks():\n    try:\n        cursor.execute(\"SELECT id, title, date_format(created, '%Y-%m-%d %H:%i') as created FROM tasks\")\n        return (cursor.fetchall(), 200)\n    except Exception as e:\n        return (str(e), 500)\n\n# Get an individual task\ndef get_task(id):\n    try:\n        cursor.execute(\"SELECT id, title, date_format(created, '%Y-%m-%d %H:%i') as created \\\n                                        FROM tasks WHERE id=\"+str(id))\n        row = cursor.fetchone()\n        return (row if row is not None else '', 200 if row is not None else 404)\n    except Exception as e:\n        return ('', 404)\n        \n# Update an existing task\ndef update_task(id, title):\n    try:\n        cursor.execute(\"UPDATE tasks SET title=%s WHERE id=%s\", (title, id))\n        db.commit()\n        return get_task(id)\n    except Exception as e:\n        return (str(e), 500)\n        \n# Delete an existing task\ndef delete_task(id):\n    try:\n        resp = get_task(id)\n        if resp[1] == 200:\n            cursor.execute(\"DELETE FROM tasks WHERE id=%s\", id)\n            db.commit()\n            return ('', 200)\n        else:\n            return resp\n    except Exception as e:\n        return (str(e), 500)\n\n# Returns the HTTP request method\ndef get_method():\n    return flask.request.method or 'GET'\n\n# Returns the query string    \ndef get_query_string():\n    query_string = flask.request.query_string.decode() or ''\n    return query_string.replace('%20', ' ').replace('%2F', '/').replace('+', ' ')\n\n# Returns the task ID if set in the request query string\ndef get_task_id():\n    query_string = get_query_string()\n    qs_parts = query_string.split('/')\n    return qs_parts[0] if qs_parts[0].isnumeric() else None\n\n# Returns the task title from the query string if set\ndef get_task_title():\n    title = None\n    query_string = get_query_string()\n    if query_string != '':\n        qs_parts = query_string.split('/')\n        title = qs_parts[1] if len(qs_parts) > 1 else qs_parts[0]\n        title = None if title.isnumeric() else title\n    return title\n\n# Returns True if title is valid, False otherwise\ndef title_is_valid(title):\n    return True if isinstance(title, str) and len(title) >= 6 and len(title) <= 255 else False\n\n\n# Entrypoint\n@app.route('/', methods=['GET', 'POST', 'PUT', 'DELETE'])\ndef entrypoint():\n    method = get_method()\n    id = get_task_id()\n    title = get_task_title()\n\n    if method == 'GET' and not id is None:\n        resp = get_task(id)\n    elif method == 'GET':\n        resp = get_tasks()\n    elif method == 'DELETE':\n        resp = delete_task(id)\n    elif not title_is_valid(title):\n        resp = ('', 400)\n    elif method == 'POST':\n        resp = create_task(title)\n    elif method == 'PUT':\n        resp = update_task(id, title)\n\n    return(json.dumps(resp[0]), resp[1], {'Content-Type': 'application/json'})\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=80)\nEOF\n\nnohup python3 /home/ec2-user/task_logger.py &"
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerInstanceInstanceRoleBBAAF4F8"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerInstance/Resource"
+   }
+  },
+  "TaskLoggerInstanceIP": {
+   "Type": "AWS::EC2::EIP",
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerInstanceIP"
+   }
+  },
+  "ElasticIpAssociation": {
+   "Type": "AWS::EC2::EIPAssociation",
+   "Properties": {
+    "EIP": {
+     "Ref": "TaskLoggerInstanceIP"
+    },
+    "InstanceId": {
+     "Ref": "TaskLoggerInstance9360B4D9d06612316c27a988"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/ElasticIpAssociation"
+   }
+  },
+  "TaskLoggerAuroraDbSubnets2580BF20": {
+   "Type": "AWS::RDS::DBSubnetGroup",
+   "Properties": {
+    "DBSubnetGroupDescription": "Subnets for TaskLoggerAuroraDb database",
+    "SubnetIds": [
+     {
+      "Ref": "TaskLoggerVpcisolatedsubnetSubnet1Subnet24F6D6B2"
+     },
+     {
+      "Ref": "TaskLoggerVpcisolatedsubnetSubnet2Subnet9E6ABD37"
+     },
+     {
+      "Ref": "TaskLoggerVpcisolatedsubnetSubnet3Subnet899A5082"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/Subnets/Default"
+   }
+  },
+  "TaskLoggerAuroraDbSecurityGroup340E84CB": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "RDS security group",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/Resource"
+   }
+  },
+  "TaskLoggerAuroraDbSecurityGroupfromTaskLoggerCdkStackTaskLoggerSecurityGroup9B47F005330624712BF9": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "from TaskLoggerCdkStackTaskLoggerSecurityGroup9B47F005:3306",
+    "FromPort": 3306,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "TaskLoggerAuroraDbSecurityGroup340E84CB",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TaskLoggerSecurityGroup6E1306D7",
+      "GroupId"
+     ]
+    },
+    "ToPort": 3306
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/from TaskLoggerCdkStackTaskLoggerSecurityGroup9B47F005:3306"
+   }
+  },
+  "TaskLoggerAuroraDbSecurityGroupfromTaskLoggerCdkStackTaskLoggerLambdaSecurityGroupE55A781933060B664AE5": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "from TaskLoggerCdkStackTaskLoggerLambdaSecurityGroupE55A7819:3306",
+    "FromPort": 3306,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "TaskLoggerAuroraDbSecurityGroup340E84CB",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TaskLoggerLambdaSecurityGroup4B713E6B",
+      "GroupId"
+     ]
+    },
+    "ToPort": 3306
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/from TaskLoggerCdkStackTaskLoggerLambdaSecurityGroupE55A7819:3306"
+   }
+  },
+  "TaskLoggerAuroraDb55093CD6": {
+   "Type": "AWS::RDS::DBCluster",
+   "Properties": {
+    "BackupRetentionPeriod": 1,
+    "CopyTagsToSnapshot": true,
+    "DBClusterParameterGroupName": "default.aurora-mysql8.0",
+    "DBSubnetGroupName": {
+     "Ref": "TaskLoggerAuroraDbSubnets2580BF20"
+    },
+    "DatabaseName": "task_logger",
+    "DeletionProtection": false,
+    "Engine": "aurora-mysql",
+    "EngineVersion": "8.0.mysql_aurora.3.04.0",
+    "MasterUserPassword": "password",
+    "MasterUsername": "root",
+    "ServerlessV2ScalingConfiguration": {
+     "MaxCapacity": 2,
+     "MinCapacity": 0.5
+    },
+    "VpcSecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "TaskLoggerAuroraDbSecurityGroup340E84CB",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/Resource"
+   }
+  },
+  "TaskLoggerAuroraDbwriterC5382434": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "DBClusterIdentifier": {
+     "Ref": "TaskLoggerAuroraDb55093CD6"
+    },
+    "DBInstanceClass": "db.serverless",
+    "Engine": "aurora-mysql",
+    "PromotionTier": 0,
+    "PubliclyAccessible": false
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/writer/Resource"
+   }
+  },
+  "TaskLoggerAuroraDbreader1838174A6": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "DBClusterIdentifier": {
+     "Ref": "TaskLoggerAuroraDb55093CD6"
+    },
+    "DBInstanceClass": "db.serverless",
+    "Engine": "aurora-mysql",
+    "PromotionTier": 2,
+    "PubliclyAccessible": false
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerAuroraDb/reader1/Resource"
+   }
+  },
+  "TaskLoggerLambdaServiceRole40889B25": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerLambda/ServiceRole/Resource"
+   }
+  },
+  "TaskLoggerLambdaSecurityGroup4B713E6B": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Automatic security group for Lambda Function TaskLoggerCdkStackTaskLoggerLambda40B782EC",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TaskLoggerVpc7A0B32FE"
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerLambda/SecurityGroup/Resource"
+   }
+  },
+  "TaskLoggerLambdaBBF03636": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "x86_64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-835788440121-us-west-2",
+     "S3Key": "56888d5d017eb95f154ed69fccafd54ba488de0a263b9618ba1b2d50fe0ee576.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "DB_HOST": {
+       "Fn::GetAtt": [
+        "TaskLoggerAuroraDb55093CD6",
+        "Endpoint.Address"
+       ]
+      },
+      "DB_USER": "root",
+      "DB_PSWD": "password",
+      "DB_NAME": "task_logger"
+     }
+    },
+    "Handler": "task_logger.lambda_handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "TaskLoggerLambdaServiceRole40889B25",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.10",
+    "Timeout": 30,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "TaskLoggerLambdaSecurityGroup4B713E6B",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": [
+      {
+       "Ref": "TaskLoggerVpcisolatedsubnetSubnet1Subnet24F6D6B2"
+      },
+      {
+       "Ref": "TaskLoggerVpcisolatedsubnetSubnet2Subnet9E6ABD37"
+      },
+      {
+       "Ref": "TaskLoggerVpcisolatedsubnetSubnet3Subnet899A5082"
+      }
+     ]
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerLambdaServiceRole40889B25",
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerLambda/Resource",
+    "aws:asset:path": "asset.56888d5d017eb95f154ed69fccafd54ba488de0a263b9618ba1b2d50fe0ee576",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TaskLoggerLambdaFunctionUrlC28F09CE": {
+   "Type": "AWS::Lambda::Url",
+   "Properties": {
+    "AuthType": "NONE",
+    "TargetFunctionArn": {
+     "Fn::GetAtt": [
+      "TaskLoggerLambdaBBF03636",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerLambda/FunctionUrl/Resource"
+   }
+  },
+  "TaskLoggerLambdainvokefunctionurl0CD5D4F9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunctionUrl",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TaskLoggerLambdaBBF03636",
+      "Arn"
+     ]
+    },
+    "FunctionUrlAuthType": "NONE",
+    "Principal": "*"
+   },
+   "DependsOn": [
+    "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346",
+    "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E",
+    "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/TaskLoggerLambda/invoke-function-url"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/21Sy07DMBD8lt4dQ6iExI22PBRxIGqBa7Vxtq1pYkfeNaiK8u84r0YUTrMzXs/OWr6Rd3eyjmfwTZHKj1GhM1lvGNRRBGlbo7qR9UelxGpnPtKVSH1WaLXxmUFutalaW8/4BlmBkz5pCyKrNLC25twsUqe/gHHySAyjC/VzUL/hNAwd2IJDrEOJhsUGlXeaT8/O+qobdym84CkF7URiiMEo7N2n+jFJB7hI9sspMXuHRI3QUMp6bfvdRhz9Umd3usBGuJxk/QAMGRCuCk9hG9Fvdw72sPwjjJ0dGU0bQfMtECGTXLQQuFx6dUReBndRQJnlIOtw6ckb1cUfi3dXtGYDpOhKTRT0phFrJOtd+wZhpi0nGtb6/yhs96XzEK9LEb7GXpt95wsOShyCv3quPDcijqCoDiCvZ/fDl7pqsU8bVSc+WDO0pB0ZMzei51dzGcfydvZJWkfOG9YlynWPP0KDGN6tAgAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TaskLoggerCdkStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Parameters": {
+  "SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter": {
+   "Type": "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>",
+   "Default": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64"
+  },
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Outputs": {
+  "TaskLoggerInstancePublicIp": {
+   "Description": "Public IP address of the EC2 instance",
+   "Value": {
+    "Fn::GetAtt": [
+     "TaskLoggerInstance9360B4D9d06612316c27a988",
+     "PublicIp"
+    ]
+   }
+  },
+  "TaskLoggerInstanceId": {
+   "Description": "ID of the EC2 instance",
+   "Value": {
+    "Ref": "TaskLoggerInstance9360B4D9d06612316c27a988"
+   }
+  },
+  "TaskLoggerDbEndpointAddress": {
+   "Description": "Database endpoint address",
+   "Value": {
+    "Fn::GetAtt": [
+     "TaskLoggerAuroraDb55093CD6",
+     "Endpoint.Address"
+    ]
+   }
+  },
+  "TaskLoggerLambdaFunctionUrl": {
+   "Description": "Function URL for the AWS Lambda",
+   "Value": {
+    "Fn::GetAtt": [
+     "TaskLoggerLambdaFunctionUrlC28F09CE",
+     "FunctionUrl"
+    ]
+   }
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

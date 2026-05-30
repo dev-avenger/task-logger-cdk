@@ -1,0 +1,390 @@
+{
+  "version": "34.0.0",
+  "artifacts": {
+    "TaskLoggerCdkStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TaskLoggerCdkStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TaskLoggerCdkStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://835788440121/us-west-2",
+      "properties": {
+        "templateFile": "TaskLoggerCdkStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::835788440121:role/cdk-hnb659fds-deploy-role-835788440121-us-west-2",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::835788440121:role/cdk-hnb659fds-cfn-exec-role-835788440121-us-west-2",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-835788440121-us-west-2/6349aeed7c96333eea2f0d03532527115199ccb9f7d336ef0e55ac0bcbe82a82.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TaskLoggerCdkStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::835788440121:role/cdk-hnb659fds-lookup-role-835788440121-us-west-2",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TaskLoggerCdkStack.assets"
+      ],
+      "metadata": {
+        "/TaskLoggerCdkStack/TaskLoggerVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpc7A0B32FE"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet1Subnet9C7510A0"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet1RouteTable5705CDBB"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet1RouteTableAssociation471494EC"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet1DefaultRouteE9DF622A"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet2SubnetDDF8C26F"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet2RouteTable83FAAF1D"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet2RouteTableAssociation1911FF8F"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet2DefaultRoute1DC5D2C8"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet3Subnet3F8F947E"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet3RouteTable61F74D74"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet3RouteTableAssociation49694840"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/public-subnetSubnet3/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcpublicsubnetSubnet3DefaultRoute8868FDF4"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet1Subnet24F6D6B2"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet1RouteTableD047DB60"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet1RouteTableAssociation8FA82346"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet2Subnet9E6ABD37"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet2RouteTable65EA8BB5"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet2RouteTableAssociation5C80AF3E"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet3Subnet899A5082"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet3RouteTable3F8528DD"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/isolated-subnetSubnet3/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcisolatedsubnetSubnet3RouteTableAssociation0ECF31AA"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcIGWDAC19427"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcVPCGW4B290239"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerVpc/RestrictDefaultSecurityGroupCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerVpcRestrictDefaultSecurityGroupCustomResource5DD6499A"
+          }
+        ],
+        "/TaskLoggerCdkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+          }
+        ],
+        "/TaskLoggerCdkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerSecurityGroup6E1306D7"
+          }
+        ],
+        "/TaskLoggerCdkStack/MyKeyPair": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MyKeyPair"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstance/InstanceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstanceInstanceRoleBBAAF4F8"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstance/InstanceProfile": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstanceInstanceProfileDB1233A7"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstance/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstance9360B4D9d06612316c27a988"
+          }
+        ],
+        "/TaskLoggerCdkStack/SsmParameterValue:--aws--service--ami-amazon-linux-latest--al2023-ami-kernel-6.1-x86_64:C96584B6-F00A-464E-AD19-53AFF4B05118.Parameter": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SsmParameterValueawsserviceamiamazonlinuxlatestal2023amikernel61x8664C96584B6F00A464EAD1953AFF4B05118Parameter"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstanceIP": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstanceIP"
+          }
+        ],
+        "/TaskLoggerCdkStack/ElasticIpAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ElasticIpAssociation"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstancePublicIp": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstancePublicIp"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerInstanceId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerInstanceId"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "Cluster TaskLoggerAuroraDb only has serverless readers and no reader is in promotion tier 0-1.Serverless readers in promotion tiers >= 2 will NOT scale with the writer, which can lead to availability issues if a failover event occurs. It is recommended that at least one reader has `scaleWithWriter` set to true [ack: @aws-cdk/aws-rds:noFailoverServerlessReaders]",
+            "trace": [
+              "Annotations.addMessage (C:\\PROGRA~1\\KMSpico\\temp\\jsii-kernel-9QcskX\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1392)",
+              "Annotations.addWarningV2 (C:\\PROGRA~1\\KMSpico\\temp\\jsii-kernel-9QcskX\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:699)",
+              "DatabaseCluster.validateClusterInstances (C:\\PROGRA~1\\KMSpico\\temp\\jsii-kernel-9QcskX\\node_modules\\aws-cdk-lib\\aws-rds\\lib\\cluster.js:1:8551)",
+              "DatabaseCluster._createInstances (C:\\PROGRA~1\\KMSpico\\temp\\jsii-kernel-9QcskX\\node_modules\\aws-cdk-lib\\aws-rds\\lib\\cluster.js:1:7470)",
+              "new DatabaseCluster (C:\\PROGRA~1\\KMSpico\\temp\\jsii-kernel-9QcskX\\node_modules\\aws-cdk-lib\\aws-rds\\lib\\cluster.js:5:5865)",
+              "Kernel._Kernel_create (C:\\PROGRA~1\\KMSpico\\temp\\tmpxm3knrga\\lib\\program.js:10104:25)",
+              "Kernel.create (C:\\PROGRA~1\\KMSpico\\temp\\tmpxm3knrga\\lib\\program.js:9775:93)",
+              "KernelHost.processRequest (C:\\PROGRA~1\\KMSpico\\temp\\tmpxm3knrga\\lib\\program.js:11691:36)",
+              "KernelHost.run (C:\\PROGRA~1\\KMSpico\\temp\\tmpxm3knrga\\lib\\program.js:11651:22)",
+              "Immediate._onImmediate (C:\\PROGRA~1\\KMSpico\\temp\\tmpxm3knrga\\lib\\program.js:11652:46)",
+              "processImmediate (node:internal/timers:466:21)"
+            ]
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/Subnets/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbSubnets2580BF20"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbSecurityGroup340E84CB"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/from TaskLoggerCdkStackTaskLoggerSecurityGroup9B47F005:3306": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbSecurityGroupfromTaskLoggerCdkStackTaskLoggerSecurityGroup9B47F005330624712BF9"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/SecurityGroup/from TaskLoggerCdkStackTaskLoggerLambdaSecurityGroupE55A7819:3306": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbSecurityGroupfromTaskLoggerCdkStackTaskLoggerLambdaSecurityGroupE55A781933060B664AE5"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDb55093CD6"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/writer/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbwriterC5382434"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerAuroraDb/reader1/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerAuroraDbreader1838174A6"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerDbEndpointAddress": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerDbEndpointAddress"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdaServiceRole40889B25"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambda/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdaSecurityGroup4B713E6B"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdaBBF03636"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambda/FunctionUrl/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdaFunctionUrlC28F09CE"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambda/invoke-function-url": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdainvokefunctionurl0CD5D4F9"
+          }
+        ],
+        "/TaskLoggerCdkStack/TaskLoggerLambdaFunctionUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskLoggerLambdaFunctionUrl"
+          }
+        ],
+        "/TaskLoggerCdkStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TaskLoggerCdkStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TaskLoggerCdkStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TaskLoggerCdkStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}
